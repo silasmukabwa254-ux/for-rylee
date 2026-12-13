@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <meta
+    name="description"
+    content="A special Boxing Day surprise made just for you."
+  />
+  <title>For Rylee — Boxing Day 2026</title>
+
+  <!-- Open Graph & Twitter Card Social Preview Metadata -->
+  <meta property="og:title" content="For Rylee — Boxing Day 2026" />
+  <meta property="og:description" content="A special Boxing Day surprise made just for you." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="For Rylee — Boxing Day 2026" />
+  <meta name="twitter:description" content="A special Boxing Day surprise made just for you." />
+
+  <!-- Minimalist Champagne Gold Monogram Favicon (zero 404 requests) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Crect x='5' y='5' width='54' height='54' rx='9' fill='none' stroke='%23C9A96E' stroke-width='1.5' opacity='0.75'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23C9A96E'%3ER%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Celebratory Confetti via CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    defer
+  ></script>
+
+  <!-- Central Gallery Media Catalog -->
+  <script src="js/media-data.js" defer></script>
+
+  <!-- Central Letters & Prayer Jar Data -->
+  <script src="js/letters-data.js" defer></script>
+
+  <!-- Modular Application Script -->
+  <script src="js/app.js" defer></script>
+</head>
+<body class="is-locked">
+  <!-- =====================================================================
+       1. THE UNBOXING LANDING OVERLAY (#unbox-overlay)
+       ===================================================================== -->
+  <div
+    id="unbox-overlay"
+    class="unbox-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="unbox-title"
+  >
+    <div class="unbox-frame" aria-hidden="true"></div>
+    <div class="unbox-ambient-glow" aria-hidden="true"></div>
+
+    <div class="unbox-inner">
+      <p class="eyebrow eyebrow-gold">Boxing Day &bull; December 26, 2026</p>
+      <h1 id="unbox-title" class="unbox-title">For Rylee</h1>
+      <p class="unbox-subtitle">
+        A private keepsake from Eldoret to Montana, sealed until Boxing Day morning.
+      </p>
+
+      <!-- Custom CSS-Animated Minimalist White & Champagne-Gold Gift Box -->
+      <div
+        id="gift-box-stage"
+        class="gift-stage"
+        aria-label="Minimalist white and champagne gold gift box"
+      >
+        <div class="gift-aura" aria-hidden="true"></div>
+
+        <div id="gift-box" class="gift-box">
+          <!-- Removable Animated Gift Lid & Sculpted Gold Bow -->
+          <div id="gift-lid" class="gift-lid">
+            <div class="gift-bow" aria-hidden="true">
+              <span class="bow-loop bow-loop-left"></span>
+              <span class="bow-loop bow-loop-right"></span>
+              <span class="bow-ribbon-tail bow-tail-left"></span>
+              <span class="bow-ribbon-tail bow-tail-right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-plate">
+              <span class="lid-ribbon" aria-hidden="true"></span>
+              <span class="lid-sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Minimalist Crisp White Box Body with Satin Gold Ribbon -->
+          <div class="gift-body">
+            <div class="gift-inner-bloom" aria-hidden="true"></div>
+            <span class="body-ribbon-vertical" aria-hidden="true"></span>
+            <span class="body-ribbon-horizontal" aria-hidden="true"></span>
+            <span class="gift-monogram-tag" aria-hidden="true">R</span>
+          </div>
+        </div>
+
+        <div class="gift-floor-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Live Countdown Targeting Dec 26, 2026 at 00:00:00 MST (America/Denver) -->
+      <div id="countdown-panel" class="countdown-panel" aria-live="polite">
+        <p id="countdown-label" class="countdown-label">
+          Unlocks at Midnight in Montana (MST)
+        </p>
+
+        <div class="countdown-grid" role="timer" aria-label="Countdown to Boxing Day 2026">
+          <div class="countdown-cell">
+            <span id="cd-days" class="countdown-number">00</span>
+            <span class="countdown-unit">Days</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-cell">
+            <span id="cd-hours" class="countdown-number">00</span>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-cell">
+            <span id="cd-minutes" class="countdown-number">00</span>
+            <span class="countdown-unit">Minutes</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-cell">
+            <span id="cd-seconds" class="countdown-number">00</span>
+            <span class="countdown-unit">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked CTA Action Area -->
+      <div id="unbox-cta-wrap" class="unbox-cta-wrap is-hidden">
+        <button type="button" id="unbox-btn" class="unbox-btn">
+          <span class="unbox-btn-sparkle" aria-hidden="true">&#10022;</span>
+          <span>Tap to Unbox Your Gift</span>
+          <span class="unbox-btn-sparkle" aria-hidden="true">&#10022;</span>
+        </button>
+        <p class="unbox-ready-note">Happy Boxing Day, Rylee</p>
+      </div>
+    </div>
+
+    <!-- Subtle Developer Preview Toggle in Bottom Corner -->
+    <button
+      type="button"
+      id="preview-toggle-btn"
+      class="preview-toggle-btn"
+      aria-pressed="false"
+      title="Developer toggle to test the unlocked gift experience before December 26"
+    >
+      Preview Mode: Unlock Now
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       2. STICKY MINIMAL NAVIGATION BAR & FLOATING AUDIO TOGGLE
+       ===================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+    <div class="header-container">
+      <a href="#story" class="brand-logo" aria-label="Rylee — Scroll to top">
+        Rylee<span class="brand-accent" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Section navigation">
+        <a href="#story" class="nav-link is-active">Story</a>
+        <a href="#memories" class="nav-link">Memories</a>
+        <a href="#letters" class="nav-link">Letters</a>
+        <a href="#blessings" class="nav-link">Blessings</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating Mute / Unmute Music Toggle Button -->
+  <button
+    type="button"
+    id="audio-toggle-btn"
+    class="floating-audio-btn"
+    aria-label="Play soundtrack: Jesus Glow — Abe Parker"
+    aria-pressed="false"
+    title="Soundtrack: Jesus Glow — Abe Parker"
+  >
+    <span class="audio-bars" aria-hidden="true">
+      <span class="bar bar-1"></span>
+      <span class="bar bar-2"></span>
+      <span class="bar bar-3"></span>
+      <span class="bar bar-4"></span>
+    </span>
+    <span id="audio-btn-label" class="audio-btn-label">Soundtrack Paused</span>
+  </button>
+
+  <!-- =====================================================================
+       MAIN WEBSITE CONTENT
+       ===================================================================== -->
+  <main id="main-content" class="site-main">
+    <!-- ===================================================================
+         3. HERO & "KENYA TO MONTANA" CONNECTION SECTION (#story)
+         =================================================================== -->
+    <section id="story" class="hero-story-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-intro reveal-on-scroll">
+          <p class="eyebrow">For Rylee &bull; Boxing Day 2026</p>
+          <h2 id="hero-title" class="hero-title">
+            Across Every Mile,<br />
+            <em>For Someone Truly Special</em>
+          </h2>
+          <div class="gold-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="hero-lead">
+            Across two hemispheres, you are someone truly special who means more to me than words
+            can easily hold&mdash;deeply appreciated for your warmth, your light, and everything
+            that makes you who you are. No matter the distance between Kenya and Montana, my care,
+            prayers, and support are always with you. This Boxing Day gift was made just for you,
+            Rylee.
+          </p>
+        </div>
+
+        <!-- Kenya to Montana Live Connection Card -->
+        <div class="connection-card reveal-on-scroll" aria-label="Eldoret, Kenya to Montana, USA live connection">
+          <div class="connection-card-header">
+            <span class="connection-badge">Live Meridian Bridge</span>
+            <span class="connection-since">Eldoret, Kenya &bull; Montana, USA</span>
+          </div>
+
+          <!-- Animated SVG Dotted Arc Connecting Eldoret, Kenya & Montana, USA -->
+          <div class="arc-visual-wrap">
+            <svg
+              class="connection-svg"
+              viewBox="0 0 800 230"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Animated golden dotted arc connecting Eldoret, Kenya and Montana, USA"
+            >
+              <defs>
+                <linearGradient id="goldArcGrad" x1="100" y1="175" x2="700" y2="175" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C9A96E" stop-opacity="0.45" />
+                  <stop offset="50%" stop-color="#C9A96E" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#C9A96E" stop-opacity="0.45" />
+                </linearGradient>
+                <linearGradient id="horizonGrad" x1="60" y1="175" x2="740" y2="175" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C9A96E" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#C9A96E" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="sparkGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFDF9" stop-opacity="1" />
+                  <stop offset="45%" stop-color="#C9A96E" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#C9A96E" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Shared Flight Arc Path for Stroke & Animated Pulse -->
+                <path id="kenyaToMontanaArc" d="M 110 172 Q 400 -22 690 172" />
+              </defs>
+
+              <!-- Subtle Earth Horizon Curve & Meridian Ticks -->
+              <path
+                d="M 55 186 Q 400 144 745 186"
+                stroke="url(#horizonGrad)"
+                stroke-width="1"
+              />
+              <line x1="110" y1="172" x2="70" y2="172" stroke="url(#horizonGrad)" stroke-width="1" />
+              <line x1="690" y1="172" x2="730" y2="172" stroke="url(#horizonGrad)" stroke-width="1" />
+
+              <!-- Soft Ambient Base Arc -->
+              <use
+                href="#kenyaToMontanaArc"
+                stroke="#C9A96E"
+                stroke-opacity="0.16"
+                stroke-width="2"
+              />
+
+              <!-- Animated Flowing Dotted Gold Arc -->
+              <use
+                href="#kenyaToMontanaArc"
+                class="arc-dotted-path"
+                stroke="url(#goldArcGrad)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-dasharray="2 10"
+              />
+
+              <!-- Center Distance Crest at Apex of Arc -->
+              <g transform="translate(400, 52)">
+                <rect
+                  x="-64"
+                  y="-14"
+                  width="128"
+                  height="26"
+                  rx="13"
+                  fill="#111111"
+                  stroke="#C9A96E"
+                  stroke-opacity="0.55"
+                  stroke-width="1"
+                />
+                <text
+                  x="0"
+                  y="3"
+                  text-anchor="middle"
+                  fill="#F5F5F5"
+                  font-family="'Plus Jakarta Sans', sans-serif"
+                  font-size="10.5"
+                  font-weight="500"
+                  letter-spacing="2.2"
+                >
+                  ~8,600 MILES
+                </text>
+              </g>
+
+              <!-- Travelling Golden Light Carrier (Eldoret -> Montana) -->
+              <g>
+                <circle r="11" fill="url(#sparkGlow)" />
+                <circle r="3.2" fill="#FFFDF7" />
+                <animateMotion
+                  dur="6.5s"
+                  repeatCount="indefinite"
+                  keyPoints="0;1"
+                  keyTimes="0;1"
+                  calcMode="spline"
+                  keySplines="0.42 0 0.58 1"
+                >
+                  <mpath href="#kenyaToMontanaArc" />
+                </animateMotion>
+              </g>
+
+              <!-- Secondary Gentle Return Shimmer (Montana -> Eldoret) -->
+              <g opacity="0.65">
+                <circle r="7" fill="url(#sparkGlow)" />
+                <circle r="2" fill="#C9A96E" />
+                <animateMotion
+                  dur="8.5s"
+                  begin="2.2s"
+                  repeatCount="indefinite"
+                  keyPoints="1;0"
+                  keyTimes="0;1"
+                  calcMode="spline"
+                  keySplines="0.42 0 0.58 1"
+                >
+                  <mpath href="#kenyaToMontanaArc" />
+                </animateMotion>
+              </g>
+
+              <!-- Endpoint Node 1: Eldoret, Kenya -->
+              <g transform="translate(110, 172)">
+                <circle class="node-pulse" r="14" fill="none" stroke="#C9A96E" stroke-width="1.2" />
+                <circle r="7" fill="#C9A96E" fill-opacity="0.22" />
+                <circle r="4" fill="#C9A96E" />
+                <text
+                  x="0"
+                  y="28"
+                  text-anchor="middle"
+                  fill="#141414"
+                  class="svg-city-label"
+                  font-family="'Cormorant Garamond', Georgia, serif"
+                  font-size="17"
+                  font-weight="600"
+                >
+                  Eldoret, Kenya
+                </text>
+                <text
+                  x="0"
+                  y="44"
+                  text-anchor="middle"
+                  fill="#7A7368"
+                  font-family="'Plus Jakarta Sans', sans-serif"
+                  font-size="9.5"
+                  letter-spacing="1.6"
+                >
+                  0.51° N, 35.27° E
+                </text>
+              </g>
+
+              <!-- Endpoint Node 2: Montana, USA -->
+              <g transform="translate(690, 172)">
+                <circle class="node-pulse node-pulse-delayed" r="14" fill="none" stroke="#C9A96E" stroke-width="1.2" />
+                <circle r="7" fill="#C9A96E" fill-opacity="0.22" />
+                <circle r="4" fill="#C9A96E" />
+                <text
+                  x="0"
+                  y="28"
+                  text-anchor="middle"
+                  fill="#141414"
+                  class="svg-city-label"
+                  font-family="'Cormorant Garamond', Georgia, serif"
+                  font-size="17"
+                  font-weight="600"
+                >
+                  Montana, USA
+                </text>
+                <text
+                  x="0"
+                  y="44"
+                  text-anchor="middle"
+                  fill="#7A7368"
+                  font-family="'Plus Jakarta Sans', sans-serif"
+                  font-size="9.5"
+                  letter-spacing="1.6"
+                >
+                  46.88° N, 110.36° W
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Dual Live Real-Time Clocks (Africa/Nairobi & America/Denver) -->
+          <div class="clocks-grid">
+            <article class="clock-tile" aria-label="Live local time in Eldoret, Kenya">
+              <div class="clock-meta">
+                <span id="sky-kenya" class="sky-indicator" aria-hidden="true">&#9788;</span>
+                <span class="clock-zone">Africa/Nairobi &bull; EAT</span>
+              </div>
+              <h3 class="clock-place">Eldoret, Kenya</h3>
+              <p id="clock-kenya" class="clock-time">--:--:-- --</p>
+              <p id="date-kenya" class="clock-date">Loading local date&hellip;</p>
+            </article>
+
+            <div class="clocks-center-mark" aria-hidden="true">
+              <span>10 HRS</span>
+              <span class="center-mark-sub">Time Difference</span>
+            </div>
+
+            <article class="clock-tile" aria-label="Live local time in Montana, USA">
+              <div class="clock-meta">
+                <span id="sky-montana" class="sky-indicator" aria-hidden="true">&#9790;</span>
+                <span class="clock-zone">America/Denver &bull; MST</span>
+              </div>
+              <h3 class="clock-place">Montana, USA</h3>
+              <p id="clock-montana" class="clock-time">--:--:-- --</p>
+              <p id="date-montana" class="clock-date">Loading local date&hellip;</p>
+            </article>
+          </div>
+
+          <!-- Connection Subtitle -->
+          <p class="connection-subtitle">
+            &ldquo;~8,600 miles apart, yet right here in every prayer and memory.&rdquo;
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4A. MEMORIES GALLERY SECTION (#memories)
+         =================================================================== -->
+    <section id="memories" class="content-section section-light" aria-labelledby="memories-heading">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">Chapter II &bull; Curated Keepsakes</p>
+          <h2 id="memories-heading" class="section-title">
+            Captured Light &amp; Favorite Moments
+          </h2>
+          <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Every photograph and clip holds a glimpse of the grace, warmth, and light that make you
+            someone so deeply cherished.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div
+          id="memories-filters"
+          class="memories-filters reveal-on-scroll"
+          role="group"
+          aria-label="Filter gallery by category"
+        >
+          <button
+            type="button"
+            class="filter-pill is-active"
+            data-filter="All"
+            aria-pressed="true"
+          >
+            <span>All</span>
+            <span class="filter-count" data-count-for="All"></span>
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter="Moments"
+            aria-pressed="false"
+          >
+            <span>Moments</span>
+            <span class="filter-count" data-count-for="Moments"></span>
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter="Smiles"
+            aria-pressed="false"
+          >
+            <span>Smiles</span>
+            <span class="filter-count" data-count-for="Smiles"></span>
+          </button>
+          <button
+            type="button"
+            class="filter-pill"
+            data-filter="Videos"
+            aria-pressed="false"
+          >
+            <span>Videos</span>
+            <span class="filter-count" data-count-for="Videos"></span>
+          </button>
+        </div>
+
+        <!-- Responsive Editorial Masonry / Grid -->
+        <div
+          id="memories-grid"
+          class="memories-grid reveal-on-scroll"
+          aria-live="polite"
+        ></div>
+
+        <!-- Featured Video Tribute Highlight (video-3.mp4) -->
+        <div
+          id="memories-spotlight"
+          class="memories-spotlight reveal-on-scroll"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4B. INTERACTIVE "OPEN WHEN..." LETTERS SECTION (#letters)
+         =================================================================== -->
+    <section id="letters" class="content-section section-ivory" aria-labelledby="letters-heading">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">Chapter III &bull; Sealed For Your Heart</p>
+          <h2 id="letters-heading" class="section-title">Letters Written For You</h2>
+          <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Six sealed notes waiting quietly across the miles&mdash;tap any envelope whenever your
+            heart needs those words, today or on any day ahead.
+          </p>
+        </div>
+
+        <div
+          id="letters-grid"
+          class="envelopes-grid reveal-on-scroll"
+          aria-label="Open When letters collection"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4C. INTERACTIVE SCRIPTURE & PRAYER JAR (#blessings)
+         =================================================================== -->
+    <section
+      id="blessings"
+      class="content-section section-dark blessings-section"
+      aria-labelledby="blessings-heading"
+    >
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow eyebrow-gold">Chapter IV &bull; Faith &amp; Benediction</p>
+          <h2 id="blessings-heading" class="section-title">
+            A Jar of Prayers &amp; Scripture
+          </h2>
+          <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Celebrating your faith, your heart for worship, and the unmistakable light you
+            carry&mdash;draw a scripture promise and prayer spoken over you whenever you need one.
+          </p>
+        </div>
+
+        <!-- Centerpiece Luxury Dark-and-Gold Blessing Card -->
+        <article id="blessing-jar-card" class="blessing-jar-card reveal-on-scroll">
+          <div id="blessing-shimmer" class="blessing-shimmer" aria-hidden="true"></div>
+
+          <!-- Minimalist Champagne-Gold Cross & Star Emblem -->
+          <div class="blessing-emblem" aria-hidden="true">
+            <svg
+              width="46"
+              height="46"
+              viewBox="0 0 46 46"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="23" cy="23" r="21.5" stroke="#C9A96E" stroke-opacity="0.35" stroke-width="1" />
+              <line x1="23" y1="8" x2="23" y2="38" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="12" y1="19" x2="34" y2="19" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="18" y1="14" x2="28" y2="24" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" />
+              <line x1="28" y1="14" x2="18" y2="24" stroke="#C9A96E" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" />
+              <circle cx="23" cy="19" r="2.2" fill="#E5CFA0" />
+            </svg>
+          </div>
+
+          <div class="blessing-meta-row">
+            <span id="blessing-theme" class="blessing-theme-badge">Peace</span>
+            <span id="blessing-counter" class="blessing-counter">Blessing 01 of 12</span>
+          </div>
+
+          <div id="blessing-content" class="blessing-content" aria-live="polite">
+            <blockquote id="blessing-verse" class="blessing-verse"></blockquote>
+            <p id="blessing-ref" class="blessing-ref"></p>
+
+            <div class="blessing-divider" aria-hidden="true">
+              <span class="blessing-divider-line"></span>
+              <span class="blessing-divider-mark">&#10022;</span>
+              <span class="blessing-divider-line"></span>
+            </div>
+
+            <p class="blessing-prayer-heading">Personal Prayer For Rylee</p>
+            <p id="blessing-prayer" class="blessing-prayer"></p>
+          </div>
+
+          <div class="blessing-actions">
+            <button type="button" id="draw-blessing-btn" class="blessing-btn-primary">
+              <span aria-hidden="true">&#10022;</span>
+              <span>Draw Another Blessing</span>
+            </button>
+            <button type="button" id="copy-blessing-btn" class="blessing-btn-secondary">
+              <span id="copy-blessing-label">Copy Verse &amp; Prayer</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       5. FINAL DEDICATION FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner reveal-on-scroll">
+      <div class="footer-crest" aria-hidden="true">R</div>
+      <p class="footer-monogram">For Rylee &bull; Boxing Day 2026</p>
+      <p class="footer-dedication">
+        Made with care, prayer, and code &mdash; from Kenya to Montana
+      </p>
+      <p class="footer-soundtrack-note">
+        Soundtrack &bull; <em>Jesus Glow &mdash; Abe Parker</em>
+      </p>
+      <button type="button" id="replay-unbox-btn" class="footer-replay-btn">
+        Replay Gift Unboxing
+      </button>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULL-SCREEN LIGHTBOX VIEWER (#media-lightbox)
+       ===================================================================== -->
+  <div
+    id="media-lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div id="lightbox-backdrop" class="lightbox-backdrop"></div>
+
+    <div class="lightbox-shell">
+      <!-- Top Bar: Item Counter & Close Button -->
+      <div class="lightbox-topbar">
+        <p id="lightbox-meta" class="lightbox-meta">01 / 15 &bull; Moments</p>
+        <button
+          type="button"
+          id="lightbox-close-btn"
+          class="lightbox-close-btn"
+          aria-label="Close media viewer"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <!-- Main Stage with Previous / Next Navigation -->
+      <div class="lightbox-stage-wrap">
+        <button
+          type="button"
+          id="lightbox-prev-btn"
+          class="lightbox-nav-btn lightbox-prev-btn"
+          aria-label="Previous item"
+        >
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+
+        <div id="lightbox-stage" class="lightbox-stage"></div>
+
+        <button
+          type="button"
+          id="lightbox-next-btn"
+          class="lightbox-nav-btn lightbox-next-btn"
+          aria-label="Next item"
+        >
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+
+      <!-- Editorial Title, Caption & Mobile Navigation Controls -->
+      <div class="lightbox-footer">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+
+        <div class="lightbox-mobile-controls">
+          <button
+            type="button"
+            id="lightbox-mobile-prev"
+            class="lightbox-mobile-btn"
+            aria-label="Previous item"
+          >
+            &#8592; Prev
+          </button>
+          <span class="lightbox-swipe-hint" aria-hidden="true">Swipe or use arrows</span>
+          <button
+            type="button"
+            id="lightbox-mobile-next"
+            class="lightbox-mobile-btn"
+            aria-label="Next item"
+          >
+            Next &#8594;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STATIONERY LETTER READING MODAL (#letter-modal)
+       ===================================================================== -->
+  <div
+    id="letter-modal"
+    class="letter-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="letter-modal-title"
+  >
+    <div id="letter-modal-backdrop" class="letter-modal-backdrop"></div>
+
+    <div class="letter-modal-scroll">
+      <article class="letter-paper">
+        <button
+          type="button"
+          id="letter-top-close-btn"
+          class="letter-top-close-btn"
+          aria-label="Close letter"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div class="letter-paper-header">
+          <div class="letter-paper-crest" aria-hidden="true">R</div>
+          <p id="letter-modal-tag" class="letter-paper-tag">01 // Boxing Day</p>
+          <h3 id="letter-modal-title" class="letter-paper-title"></h3>
+          <div class="letter-paper-rule" aria-hidden="true"></div>
+        </div>
+
+        <p id="letter-modal-salutation" class="letter-salutation"></p>
+        <div id="letter-modal-body" class="letter-body-copy"></div>
+        <p id="letter-modal-closing" class="letter-closing"></p>
+
+        <!-- Highlighted Scripture Callout Box -->
+        <aside class="letter-scripture-box" aria-label="Scripture blessing">
+          <p id="letter-modal-verse" class="letter-scripture-text"></p>
+          <p id="letter-modal-ref" class="letter-scripture-ref"></p>
+        </aside>
+
+        <div class="letter-paper-actions">
+          <button type="button" id="letter-close-seal-btn" class="letter-seal-close-btn">
+            Close &amp; Seal Envelope
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
