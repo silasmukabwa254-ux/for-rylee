@@ -11,7 +11,7 @@
  * - If left empty (''), WhatsApp still opens pre-filled with Rylee's formatted note so she can
  *   tap your chat directly.
  */
-const SILAS_WHATSAPP_NUMBER = '';
+const SILAS_WHATSAPP_NUMBER = '254769810785';
 
 (() => {
   'use strict';
