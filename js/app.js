@@ -1845,10 +1845,12 @@ const SILAS_WHATSAPP_NUMBER = '';
     const favoriteIds = loadFavorites();
 
     let currentIdx = 0;
-    let isAnimating = false;
+    let exitTimeoutId = null;
+    let enterTimeoutId = null;
     let pointerStartX = 0;
     let pointerStartY = 0;
     let isPointerActive = false;
+    let didSwipeOnCurrentGesture = false;
 
     function loadFavorites() {
       const set = new Set();
@@ -1907,8 +1909,17 @@ const SILAS_WHATSAPP_NUMBER = '';
     }
 
     function navigateCard(delta, swipeDirection = 'left') {
-      if (cards.length <= 1 || isAnimating || !cardEl) return;
-      isAnimating = true;
+      if (cards.length <= 1 || !cardEl) return;
+
+      // Clear any in-flight timers so rapid consecutive taps never get dropped
+      if (exitTimeoutId) {
+        window.clearTimeout(exitTimeoutId);
+        exitTimeoutId = null;
+      }
+      if (enterTimeoutId) {
+        window.clearTimeout(enterTimeoutId);
+        enterTimeoutId = null;
+      }
 
       const prefersReducedMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1916,7 +1927,23 @@ const SILAS_WHATSAPP_NUMBER = '';
       if (prefersReducedMotion) {
         currentIdx = (currentIdx + delta + cards.length) % cards.length;
         renderCurrentCard();
-        isAnimating = false;
+        return;
+      }
+
+      // If user tapped again mid-exit, advance immediately for snappy response
+      if (
+        cardEl.classList.contains('is-swiping-left') ||
+        cardEl.classList.contains('is-swiping-right')
+      ) {
+        cardEl.classList.remove('is-swiping-left', 'is-swiping-right', 'is-entering');
+        currentIdx = (currentIdx + delta + cards.length) % cards.length;
+        renderCurrentCard();
+        void cardEl.offsetWidth;
+        cardEl.classList.add('is-entering');
+        enterTimeoutId = window.setTimeout(() => {
+          cardEl.classList.remove('is-entering');
+          enterTimeoutId = null;
+        }, 280);
         return;
       }
 
@@ -1924,7 +1951,8 @@ const SILAS_WHATSAPP_NUMBER = '';
       cardEl.classList.remove('is-entering');
       cardEl.classList.add(exitClass);
 
-      window.setTimeout(() => {
+      exitTimeoutId = window.setTimeout(() => {
+        exitTimeoutId = null;
         currentIdx = (currentIdx + delta + cards.length) % cards.length;
         renderCurrentCard();
 
@@ -1932,11 +1960,11 @@ const SILAS_WHATSAPP_NUMBER = '';
         void cardEl.offsetWidth;
         cardEl.classList.add('is-entering');
 
-        window.setTimeout(() => {
+        enterTimeoutId = window.setTimeout(() => {
           cardEl.classList.remove('is-entering');
-          isAnimating = false;
-        }, 340);
-      }, 210);
+          enterTimeoutId = null;
+        }, 280);
+      }, 170);
     }
 
     function toggleCurrentFavorite() {
@@ -1963,6 +1991,7 @@ const SILAS_WHATSAPP_NUMBER = '';
           pointerStartX = event.touches[0].clientX;
           pointerStartY = event.touches[0].clientY;
           isPointerActive = true;
+          didSwipeOnCurrentGesture = false;
         },
         { passive: true }
       );
@@ -1974,7 +2003,8 @@ const SILAS_WHATSAPP_NUMBER = '';
           isPointerActive = false;
           const dx = event.changedTouches[0].clientX - pointerStartX;
           const dy = event.changedTouches[0].clientY - pointerStartY;
-          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            didSwipeOnCurrentGesture = true;
             if (dx < 0) {
               navigateCard(1, 'left');
             } else {
@@ -1990,6 +2020,7 @@ const SILAS_WHATSAPP_NUMBER = '';
         pointerStartX = event.clientX;
         pointerStartY = event.clientY;
         isPointerActive = true;
+        didSwipeOnCurrentGesture = false;
       });
 
       window.addEventListener('mouseup', (event) => {
@@ -1997,7 +2028,8 @@ const SILAS_WHATSAPP_NUMBER = '';
         isPointerActive = false;
         const dx = event.clientX - pointerStartX;
         const dy = event.clientY - pointerStartY;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          didSwipeOnCurrentGesture = true;
           if (dx < 0) {
             navigateCard(1, 'left');
           } else {
@@ -2006,9 +2038,21 @@ const SILAS_WHATSAPP_NUMBER = '';
         }
       });
 
-      // Keyboard arrow support when card is focused
+      // Tapping/clicking directly on the card or peeking stacked cards advances to the next card
+      stageEl.addEventListener('click', () => {
+        if (didSwipeOnCurrentGesture) {
+          didSwipeOnCurrentGesture = false;
+          return;
+        }
+        // Avoid advancing if user highlighted text on the card
+        const selection = window.getSelection ? String(window.getSelection()) : '';
+        if (selection.length > 0) return;
+        navigateCard(1, 'left');
+      });
+
+      // Keyboard support when card is focused
       cardEl.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowRight') {
+        if (event.key === 'ArrowRight' || event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           navigateCard(1, 'left');
         } else if (event.key === 'ArrowLeft') {
