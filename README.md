@@ -1,6 +1,6 @@
-# For Rylee — Boxing Day 2026
+# For Rylee — A Special Surprise
 
-A responsive, minimalist luxury Boxing Day keepsake crafted with pure HTML5, CSS3, and modular Vanilla JavaScript—zero build steps required for direct deployment to **GitHub Pages**.
+A responsive, minimalist luxury personal keepsake crafted with pure HTML5, CSS3, and modular Vanilla JavaScript—zero build steps required for direct deployment to **GitHub Pages**.
 
 ---
 
@@ -15,11 +15,11 @@ Drop or replace media files directly inside the `assets/` folders using these ex
 - `assets/videos/video-1.mp4` — Rylee gallery clip 1
 - `assets/videos/video-2.mp4` — Rylee gallery clip 2
 - `assets/videos/video-3.mp4` — Rylee gallery clip 3
-- `assets/videos/personal-message.mp4` — **Featured Spotlight Tribute** (*"A Personal Boxing Day Message For You"* at the bottom of the gallery — reserved exclusively for your own recorded video message)
+- `assets/videos/personal-message.mp4` — **Featured Spotlight Tribute** (*"A Personal Message For You"* at the bottom of the gallery — reserved exclusively for your own recorded video message)
 - *(Optional)* `assets/videos/video-4.mp4` is also saved in `assets/videos/` and can be enabled by uncommenting its block in `js/media-data.js`.
 
 ### Soundtrack (`assets/audio/`)
-- `assets/audio/background.mp3` — **"Jesus Glow — Abe Parker"** (already staged; fades in softly on unboxing and automatically pauses/resumes whenever a gallery video plays).
+- `assets/audio/background.mp3` — **"Jesus Glow — Abe Parker"** (already staged; fades in softly when Rylee taps **"Tap to Open Your Gift"** and automatically pauses/resumes whenever a gallery video plays).
 
 ---
 
@@ -36,33 +36,19 @@ No HTML edits are needed to personalize text:
 
 ---
 
-## 3. Locking for Production & Deploying to GitHub Pages
+## 3. Local Preview & GitHub Pages Deployment
 
-### Step A: Disable the Developer Preview Button
-Right before your final push to GitHub, open [`js/app.js`](js/app.js) (line 13) and flip:
-
-```js
-const ENABLE_PREVIEW_TOGGLE = false;
-```
-
-When set to `false`, the bottom-right **"Preview Mode: Unlock Now"** button is completely hidden, keeping the gift sealed behind the live **December 26, 2026 at 00:00:00 MST (`America/Denver`, Montana time)** countdown lock until Boxing Day morning.
-
-### Step B: Local Preview (Windows PowerShell)
+### Local Preview (Windows PowerShell)
 ```powershell
 npx.cmd --yes serve "C:\Users\Owner\.gemini\antigravity\scratch\rylee-boxing-day-gift" -l 8080
 ```
 Then open `http://localhost:8080` in your browser (or open `index.html` directly).
 
-### Step C: Deploy to GitHub Pages
-1. Create a new GitHub repository (e.g., `for-rylee-2026`).
-2. Push this project folder to the `main` branch:
-   ```powershell
-   cd "C:\Users\Owner\.gemini\antigravity\scratch\rylee-boxing-day-gift"
-   git init
-   git add .
-   git commit -m "Boxing Day 2026 gift for Rylee"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-3. In GitHub, go to **Settings → Pages → Build and deployment**, select **Deploy from a branch** → `main` / `/ (root)`, and click **Save**.
+### Updating GitHub Pages
+Whenever you add `assets/videos/personal-message.mp4` (and set `awaitingUpload: false` on that entry in `js/media-data.js`) or edit any copy, push to `main`:
+```powershell
+cd "C:\Users\Owner\.gemini\antigravity\scratch\rylee-boxing-day-gift"
+git add -A
+git commit -m "Update personal keepsake for Rylee"
+git push origin main
+```

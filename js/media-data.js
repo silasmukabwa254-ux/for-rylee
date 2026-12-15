@@ -1,5 +1,5 @@
 /**
- * For Rylee — Boxing Day 2026
+ * For Rylee — A Special Surprise
  * Central Gallery Catalog (js/media-data.js)
  *
  * HOW TO CUSTOMIZE:
@@ -185,7 +185,7 @@ const MEMORIES_DATA = [
   */
 
   /* =========================================================================
-     YOUR PERSONAL BOXING DAY VIDEO TRIBUTE (Spotlight Card at Bottom)
+     YOUR PERSONAL VIDEO TRIBUTE (Spotlight Card at Bottom)
      Waiting for your personal video upload -> `assets/videos/personal-message.mp4`
      ========================================================================= */
   {
@@ -196,7 +196,7 @@ const MEMORIES_DATA = [
     poster: '',
     featured: true,
     awaitingUpload: true,
-    title: 'A Personal Boxing Day Message For You',
+    title: 'A Personal Message For You',
     caption:
       'Set aside at the heart of this keepsake just for you, Rylee—celebrating all that you are and sending my deepest care from Kenya to Montana.',
   },

@@ -1,5 +1,5 @@
 /**
- * For Rylee — Boxing Day 2026
+ * For Rylee — A Special Surprise
  * Central Letters & Prayer Jar Data (js/letters-data.js)
  *
  * HOW TO PERSONALIZE:
@@ -13,13 +13,13 @@
 const OPEN_WHEN_LETTERS = [
   {
     id: 1,
-    label: 'Open on Boxing Day Morning',
-    tag: '01 // Boxing Day',
+    label: 'Open This First',
+    tag: '01 // Open First',
     salutation: 'Dearest Rylee,',
     body: [
-      'Happy Boxing Day. Before the rest of the day unfolds in Montana, I wanted there to be a quiet gift waiting here with your name on it—something crafted thoughtfully to remind you how deeply appreciated, admired, and cherished you are.',
+      'Before you explore everything else waiting inside this page, I wanted there to be a quiet note right at the beginning with your name on it—something crafted thoughtfully to remind you how deeply appreciated, admired, and cherished you are.',
       'You carry a warmth that cannot be faked and a light that leaves people better than you found them. Watching the way you love God, pursue what matters, and bring genuine joy into the room is something I never take for granted.',
-      'May today wrap around you like peace itself. I hope every corner of this little keepsake brings a smile to your face and reminds you that, even thousands of miles away, someone is thanking God for you today.'
+      'May these words wrap around you like peace itself. I hope every corner of this little keepsake brings a smile to your face and reminds you that, even thousands of miles away, someone is thanking God for you today.'
     ],
     closing: 'With gratitude and care across every mile',
     verseText:
@@ -294,7 +294,7 @@ const ADMIRE_CARDS = [
    Edit `eyebrow`, `title`, `promise`, or `signature` anytime.
    =========================================================================== */
 const SCRATCH_PROMISE_DATA = {
-  eyebrow: 'A Boxing Day Promise • Kept in Gold',
+  eyebrow: 'A Personal Promise • Kept in Gold',
   title: 'Always in Your Corner, Across Every Mile',
   promise:
     'No matter what the seasons ahead hold or how many miles stretch between Eldoret and Montana, here is my steady promise to you: you will always have someone cheering for your dreams, thanking God for your light, and lifting your name in sincere prayer. You never walk unappreciated or unprayed for, Rylee.',

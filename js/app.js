@@ -1,16 +1,8 @@
 /**
- * For Rylee — Boxing Day 2026
- * A Boxing Day gift for someone truly special, across the miles from Kenya to Montana.
+ * For Rylee — A Special Surprise
+ * A personal keepsake for someone truly special, across the miles from Kenya to Montana.
  * Modular Vanilla JavaScript Application (Zero Build Dependencies)
  */
-
-/**
- * PRODUCTION DEPLOYMENT TOGGLE
- * - `true`:  Shows the discreet bottom-right "Preview Mode: Unlock Now" button for local testing.
- * - `false`: Hides the preview toggle completely before final GitHub Pages deployment so the
- *            December 26, 2026 (00:00:00 MST / America/Denver) countdown protects the surprise.
- */
-const ENABLE_PREVIEW_TOGGLE = true;
 
 /**
  * SILAS WHATSAPP NUMBER FOR RYLEE'S QUICK-REPLY CARD
@@ -28,17 +20,15 @@ const SILAS_WHATSAPP_NUMBER = '';
      Configuration
      ========================================================================= */
   const CONFIG = {
-    // December 26, 2026 at 00:00:00 MST (America/Denver is UTC-07:00 in December)
-    targetTimestampMs: new Date('2026-12-26T00:00:00-07:00').getTime(),
     audioSrc: 'assets/audio/background.mp3',
     soundtrackTitle: 'Jesus Glow \u2014 Abe Parker',
     soundtrackPausedLabel: 'Soundtrack Paused',
     targetVolume: 0.4,
     confettiColors: ['#C9A96E', '#E5CFA0', '#FFFFFF', '#FAF6EE', '#B49051'],
-    openedLettersStorageKey: 'rylee_boxing_day_opened_letters_v1',
-    pulseCountStorageKey: 'rylee_boxing_day_sky_pulses_v1',
-    admireFavoritesStorageKey: 'rylee_boxing_day_admire_favs_v1',
-    replyDraftStorageKey: 'rylee_boxing_day_reply_draft_v1',
+    openedLettersStorageKey: 'rylee_keepsake_opened_letters_v1',
+    pulseCountStorageKey: 'rylee_keepsake_sky_pulses_v1',
+    admireFavoritesStorageKey: 'rylee_keepsake_admire_favs_v1',
+    replyDraftStorageKey: 'rylee_keepsake_reply_draft_v1',
     timezones: {
       kenya: 'Africa/Nairobi',
       montana: 'America/Denver',
@@ -346,94 +336,18 @@ const SILAS_WHATSAPP_NUMBER = '';
   })();
 
   /* =========================================================================
-     3. Countdown & Unboxing Overlay Module
+     3. Interactive Gift-Box Unboxing Overlay Module
      ========================================================================= */
   const UnboxModule = (() => {
     const overlayEl = document.getElementById('unbox-overlay');
     const giftBoxEl = document.getElementById('gift-box');
-    const countdownPanelEl = document.getElementById('countdown-panel');
-    const ctaWrapEl = document.getElementById('unbox-cta-wrap');
     const unboxBtnEl = document.getElementById('unbox-btn');
-    const previewToggleBtnEl = document.getElementById('preview-toggle-btn');
     const replayBtnEl = document.getElementById('replay-unbox-btn');
 
-    const daysEl = document.getElementById('cd-days');
-    const hoursEl = document.getElementById('cd-hours');
-    const minutesEl = document.getElementById('cd-minutes');
-    const secondsEl = document.getElementById('cd-seconds');
-
-    let isNaturallyUnlocked = false;
-    let isPreviewUnlocked = false;
     let isUnboxing = false;
-    let countdownTimerId = null;
-
-    function padTwo(value) {
-      return String(Math.max(0, value)).padStart(2, '0');
-    }
-
-    function isCurrentlyUnlocked() {
-      return isNaturallyUnlocked || (ENABLE_PREVIEW_TOGGLE && isPreviewUnlocked);
-    }
-
-    function syncLockUI() {
-      if (!overlayEl || !countdownPanelEl || !ctaWrapEl) return;
-
-      const unlocked = isCurrentlyUnlocked();
-      overlayEl.classList.toggle('is-unlocked', unlocked);
-      countdownPanelEl.classList.toggle('is-hidden', unlocked);
-      ctaWrapEl.classList.toggle('is-hidden', !unlocked);
-
-      if (previewToggleBtnEl) {
-        if (!ENABLE_PREVIEW_TOGGLE || isNaturallyUnlocked) {
-          previewToggleBtnEl.classList.add('is-hidden');
-          previewToggleBtnEl.hidden = true;
-          previewToggleBtnEl.setAttribute('aria-hidden', 'true');
-        } else {
-          previewToggleBtnEl.hidden = false;
-          previewToggleBtnEl.removeAttribute('aria-hidden');
-          previewToggleBtnEl.classList.remove('is-hidden');
-          previewToggleBtnEl.setAttribute('aria-pressed', String(isPreviewUnlocked));
-          previewToggleBtnEl.textContent = isPreviewUnlocked
-            ? 'Preview Mode: Re-lock Countdown'
-            : 'Preview Mode: Unlock Now';
-        }
-      }
-    }
-
-    function updateCountdownTick() {
-      const diffMs = CONFIG.targetTimestampMs - Date.now();
-
-      if (diffMs <= 0) {
-        if (daysEl) daysEl.textContent = '00';
-        if (hoursEl) hoursEl.textContent = '00';
-        if (minutesEl) minutesEl.textContent = '00';
-        if (secondsEl) secondsEl.textContent = '00';
-
-        if (!isNaturallyUnlocked) {
-          isNaturallyUnlocked = true;
-          syncLockUI();
-        }
-        if (countdownTimerId) {
-          window.clearInterval(countdownTimerId);
-          countdownTimerId = null;
-        }
-        return;
-      }
-
-      const totalSeconds = Math.floor(diffMs / 1000);
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      if (daysEl) daysEl.textContent = padTwo(days);
-      if (hoursEl) hoursEl.textContent = padTwo(hours);
-      if (minutesEl) minutesEl.textContent = padTwo(minutes);
-      if (secondsEl) secondsEl.textContent = padTwo(seconds);
-    }
 
     function triggerUnbox() {
-      if (!overlayEl || !isCurrentlyUnlocked() || isUnboxing) return;
+      if (!overlayEl || isUnboxing) return;
       isUnboxing = true;
 
       if (unboxBtnEl) {
@@ -461,36 +375,20 @@ const SILAS_WHATSAPP_NUMBER = '';
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       isUnboxing = false;
-      if (!isNaturallyUnlocked && ENABLE_PREVIEW_TOGGLE) {
-        isPreviewUnlocked = true;
-      }
 
       if (unboxBtnEl) {
         unboxBtnEl.disabled = false;
       }
 
+      overlayEl.classList.add('is-unlocked');
       overlayEl.classList.remove('is-unboxing', 'is-dismissed');
       overlayEl.removeAttribute('aria-hidden');
       document.body.classList.add('is-locked');
-      syncLockUI();
-    }
-
-    function handlePreviewToggle() {
-      if (!ENABLE_PREVIEW_TOGGLE || isNaturallyUnlocked || isUnboxing) return;
-      isPreviewUnlocked = !isPreviewUnlocked;
-      syncLockUI();
     }
 
     function init() {
-      updateCountdownTick();
-      syncLockUI();
-
-      if (!isNaturallyUnlocked) {
-        countdownTimerId = window.setInterval(updateCountdownTick, 1000);
-      }
-
-      if (previewToggleBtnEl) {
-        previewToggleBtnEl.addEventListener('click', handlePreviewToggle);
+      if (overlayEl) {
+        overlayEl.classList.add('is-unlocked');
       }
 
       if (unboxBtnEl) {
@@ -498,11 +396,7 @@ const SILAS_WHATSAPP_NUMBER = '';
       }
 
       if (giftBoxEl) {
-        giftBoxEl.addEventListener('click', () => {
-          if (isCurrentlyUnlocked()) {
-            triggerUnbox();
-          }
-        });
+        giftBoxEl.addEventListener('click', triggerUnbox);
       }
 
       if (replayBtnEl) {
@@ -826,7 +720,7 @@ const SILAS_WHATSAPP_NUMBER = '';
 
       const title = document.createElement('h3');
       title.className = 'spotlight-title';
-      title.textContent = 'A Personal Boxing Day Message For You';
+      title.textContent = item.title || 'A Personal Message For You';
 
       const caption = document.createElement('p');
       caption.className = 'spotlight-caption';
@@ -939,7 +833,7 @@ const SILAS_WHATSAPP_NUMBER = '';
       const featuredItem = getFeaturedVideoItem();
       const displayTitle =
         featuredItem && item.id === featuredItem.id
-          ? 'A Personal Boxing Day Message For You'
+          ? item.title || 'A Personal Message For You'
           : item.title;
 
       if (lightboxMetaEl) {
@@ -2105,7 +1999,7 @@ const SILAS_WHATSAPP_NUMBER = '';
     let resizeTimeoutId = null;
 
     function populatePromiseCopy() {
-      if (eyebrowEl) eyebrowEl.textContent = promiseData.eyebrow || 'A Boxing Day Promise';
+      if (eyebrowEl) eyebrowEl.textContent = promiseData.eyebrow || 'A Personal Promise';
       if (titleEl) titleEl.textContent = promiseData.title || 'Always in Your Corner';
       if (promiseEl) promiseEl.textContent = promiseData.promise || '';
       if (signatureEl) signatureEl.textContent = promiseData.signature || '';
@@ -2490,7 +2384,7 @@ const SILAS_WHATSAPP_NUMBER = '';
         return '';
       }
 
-      const lines = ['Hi Silas \u2726 (From my Boxing Day Gift)'];
+      const lines = ['Hi Silas \u2726 (From the keepsake you made me)'];
       if (moods.length) {
         lines.push(`Feeling: ${moods.join(' \u2022 ')}`);
       }

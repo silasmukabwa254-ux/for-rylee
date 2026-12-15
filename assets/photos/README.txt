@@ -1,5 +1,5 @@
 ============================================================
-PHOTOS DIRECTORY — For Rylee (Boxing Day 2026)
+PHOTOS DIRECTORY — For Rylee (A Special Surprise)
 ============================================================
 
 Drop your .jpg, .jpeg, .png, or .webp photo files into this folder:
