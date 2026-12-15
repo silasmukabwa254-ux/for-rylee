@@ -186,7 +186,7 @@ const MEMORIES_DATA = [
 
   /* =========================================================================
      YOUR PERSONAL VIDEO TRIBUTE (Spotlight Card at Bottom)
-     Waiting for your personal video upload -> `assets/videos/personal-message.mp4`
+     Active personal video -> `assets/videos/personal-message.mp4`
      ========================================================================= */
   {
     id: 17,
@@ -195,10 +195,10 @@ const MEMORIES_DATA = [
     src: 'assets/videos/personal-message.mp4',
     poster: '',
     featured: true,
-    awaitingUpload: true,
+    awaitingUpload: false,
     title: 'A Personal Message For You',
     caption:
-      'Set aside at the heart of this keepsake just for you, Rylee—celebrating all that you are and sending my deepest care from Kenya to Montana.',
+      'Recorded from the heart just for you, Rylee—thanking God in every remembrance of you and praying His peace, strength, and favor over everything ahead.',
   },
 ];
 
