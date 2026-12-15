@@ -181,23 +181,86 @@
     </div>
   </header>
 
-  <!-- Floating Mute / Unmute Music Toggle Button -->
-  <button
-    type="button"
-    id="audio-toggle-btn"
-    class="floating-audio-btn"
-    aria-label="Play soundtrack: Jesus Glow — Abe Parker"
-    aria-pressed="false"
-    title="Soundtrack: Jesus Glow — Abe Parker"
-  >
-    <span class="audio-bars" aria-hidden="true">
-      <span class="bar bar-1"></span>
-      <span class="bar bar-2"></span>
-      <span class="bar bar-3"></span>
-      <span class="bar bar-4"></span>
-    </span>
-    <span id="audio-btn-label" class="audio-btn-label">Soundtrack Paused</span>
-  </button>
+  <!-- Floating Soundtrack Pill & Expandable Frosted-Glass Mini-Player Drawer -->
+  <div id="audio-player-widget" class="audio-player-widget">
+    <aside
+      id="audio-mini-drawer"
+      class="audio-mini-drawer"
+      aria-hidden="true"
+      aria-label="Soundtrack details and dedication"
+    >
+      <div class="mini-drawer-top">
+        <span class="mini-drawer-eyebrow">Featured Soundtrack</span>
+        <button
+          type="button"
+          id="audio-drawer-close-btn"
+          class="mini-drawer-close"
+          aria-label="Collapse soundtrack card"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="mini-drawer-track-row">
+        <div class="drawer-waveform" aria-hidden="true">
+          <span class="wave-bar wave-bar-1"></span>
+          <span class="wave-bar wave-bar-2"></span>
+          <span class="wave-bar wave-bar-3"></span>
+          <span class="wave-bar wave-bar-4"></span>
+        </div>
+
+        <div class="mini-drawer-meta">
+          <p class="mini-drawer-title">Jesus Glow</p>
+          <p class="mini-drawer-artist">Abe Parker</p>
+        </div>
+
+        <button
+          type="button"
+          id="drawer-play-toggle-btn"
+          class="mini-drawer-play-btn"
+          aria-label="Toggle soundtrack playback"
+        >
+          <span id="drawer-play-icon" aria-hidden="true">&#9654;</span>
+        </button>
+      </div>
+
+      <p class="mini-drawer-dedication">
+        Chosen because you carry that unmistakable Jesus glow&mdash;a genuine fire of faith, warmth,
+        and light that brightens everyone around you.
+      </p>
+    </aside>
+
+    <div class="audio-pill-shell">
+      <button
+        type="button"
+        id="audio-toggle-btn"
+        class="floating-audio-btn"
+        aria-label="Play soundtrack: Jesus Glow — Abe Parker"
+        aria-pressed="false"
+        title="Soundtrack: Jesus Glow — Abe Parker"
+      >
+        <span class="audio-bars" aria-hidden="true">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+          <span class="bar bar-4"></span>
+        </span>
+        <span id="audio-btn-label" class="audio-btn-label">Soundtrack Paused</span>
+      </button>
+
+      <button
+        type="button"
+        id="audio-drawer-toggle-btn"
+        class="audio-expand-btn"
+        aria-label="Show soundtrack dedication"
+        aria-expanded="false"
+        aria-controls="audio-mini-drawer"
+        title="About this song"
+      >
+        <span class="audio-expand-icon" aria-hidden="true">&#9432;</span>
+      </button>
+    </div>
+  </div>
 
   <!-- =====================================================================
        MAIN WEBSITE CONTENT
@@ -207,9 +270,12 @@
          3. HERO & "KENYA TO MONTANA" CONNECTION SECTION (#story)
          =================================================================== -->
     <section id="story" class="hero-story-section" aria-labelledby="hero-title">
-      <div class="container">
+      <!-- Subtle Twinkling Star Particles in the Dark Hero Backdrop -->
+      <div id="hero-starfield" class="hero-starfield" aria-hidden="true"></div>
+
+      <div class="container hero-container">
         <div class="hero-intro reveal-on-scroll">
-          <p class="eyebrow">For Rylee &bull; Boxing Day 2026</p>
+          <p class="eyebrow eyebrow-gold">For Rylee &bull; Boxing Day 2026</p>
           <h2 id="hero-title" class="hero-title">
             Across Every Mile,<br />
             <em>For Someone Truly Special</em>
@@ -228,10 +294,10 @@
           </p>
         </div>
 
-        <!-- Kenya to Montana Live Connection Card -->
+        <!-- Kenya to Montana "Under the Same Sky" Live Connection Card -->
         <div class="connection-card reveal-on-scroll" aria-label="Eldoret, Kenya to Montana, USA live connection">
           <div class="connection-card-header">
-            <span class="connection-badge">Live Meridian Bridge</span>
+            <span class="connection-badge">Under the Same Sky &bull; Live Meridian</span>
             <span class="connection-since">Eldoret, Kenya &bull; Montana, USA</span>
           </div>
 
@@ -262,8 +328,9 @@
                   <stop offset="100%" stop-color="#C9A96E" stop-opacity="0" />
                 </radialGradient>
 
-                <!-- Shared Flight Arc Path for Stroke & Animated Pulse -->
+                <!-- Shared Flight Arc Paths for Stroke & Interactive Montana -> Kenya Pulse -->
                 <path id="kenyaToMontanaArc" d="M 110 172 Q 400 -22 690 172" />
+                <path id="montanaToKenyaArc" d="M 690 172 Q 400 -22 110 172" />
               </defs>
 
               <!-- Subtle Earth Horizon Curve & Meridian Ticks -->
@@ -353,8 +420,12 @@
                 </animateMotion>
               </g>
 
+              <!-- Dynamic User-Triggered Montana -> Kenya Light Pulses Layer -->
+              <g id="active-pulses-layer"></g>
+
               <!-- Endpoint Node 1: Eldoret, Kenya -->
               <g transform="translate(110, 172)">
+                <circle id="kenya-arrival-ring" class="arrival-ripple" r="6" fill="none" stroke="#E5CFA0" stroke-width="1.6" opacity="0" />
                 <circle class="node-pulse" r="14" fill="none" stroke="#C9A96E" stroke-width="1.2" />
                 <circle r="7" fill="#C9A96E" fill-opacity="0.22" />
                 <circle r="4" fill="#C9A96E" />
@@ -362,7 +433,7 @@
                   x="0"
                   y="28"
                   text-anchor="middle"
-                  fill="#141414"
+                  fill="#F5F5F5"
                   class="svg-city-label"
                   font-family="'Cormorant Garamond', Georgia, serif"
                   font-size="17"
@@ -374,7 +445,7 @@
                   x="0"
                   y="44"
                   text-anchor="middle"
-                  fill="#7A7368"
+                  fill="#B6AFA4"
                   font-family="'Plus Jakarta Sans', sans-serif"
                   font-size="9.5"
                   letter-spacing="1.6"
@@ -392,7 +463,7 @@
                   x="0"
                   y="28"
                   text-anchor="middle"
-                  fill="#141414"
+                  fill="#F5F5F5"
                   class="svg-city-label"
                   font-family="'Cormorant Garamond', Georgia, serif"
                   font-size="17"
@@ -404,7 +475,7 @@
                   x="0"
                   y="44"
                   text-anchor="middle"
-                  fill="#7A7368"
+                  fill="#B6AFA4"
                   font-family="'Plus Jakarta Sans', sans-serif"
                   font-size="9.5"
                   letter-spacing="1.6"
@@ -413,6 +484,16 @@
                 </text>
               </g>
             </svg>
+          </div>
+
+          <!-- Interactive "Send a Pulse Across the Miles" Control -->
+          <div class="sky-pulse-controls">
+            <button type="button" id="send-pulse-btn" class="send-pulse-btn">
+              <span class="pulse-btn-star" aria-hidden="true">&#10022;</span>
+              <span>Send a Pulse Across the Miles</span>
+            </button>
+            <p id="pulse-counter" class="pulse-counter" aria-live="polite"></p>
+            <p id="pulse-confirmation" class="pulse-confirmation" aria-live="polite"></p>
           </div>
 
           <!-- Dual Live Real-Time Clocks (Africa/Nairobi & America/Denver) -->
@@ -524,7 +605,7 @@
           aria-live="polite"
         ></div>
 
-        <!-- Featured Video Tribute Highlight (video-3.mp4) -->
+        <!-- Featured Video Tribute Highlight -->
         <div
           id="memories-spotlight"
           class="memories-spotlight reveal-on-scroll"
@@ -533,12 +614,100 @@
     </section>
 
     <!-- ===================================================================
-         4B. INTERACTIVE "OPEN WHEN..." LETTERS SECTION (#letters)
+         4B. INTERACTIVE "THINGS I ADMIRE ABOUT YOU" CARD STACK (#admire-deck)
+         =================================================================== -->
+    <section
+      id="admire-deck"
+      class="content-section section-dark admire-section"
+      aria-labelledby="admire-heading"
+    >
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow eyebrow-gold">Chapter III &bull; Ten Quiet Truths</p>
+          <h2 id="admire-heading" class="section-title">Things I Admire About You</h2>
+          <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Swipe left or right&mdash;or tap through the stack&mdash;for ten specific qualities that
+            make you someone so deeply admired.
+          </p>
+        </div>
+
+        <div class="admire-deck-wrap reveal-on-scroll">
+          <div class="admire-status-bar">
+            <span id="admire-counter" class="admire-counter">1 / 10</span>
+            <span id="admire-saved-pill" class="admire-saved-pill">&#9829; 0 Favorites Saved</span>
+          </div>
+
+          <!-- 3D Stacked Luxury Stationery Stage -->
+          <div
+            id="admire-stack-stage"
+            class="admire-stack-stage"
+            aria-live="polite"
+          >
+            <div class="admire-layer admire-layer-back" aria-hidden="true"></div>
+            <div class="admire-layer admire-layer-mid" aria-hidden="true"></div>
+
+            <article id="admire-active-card" class="admire-active-card" tabindex="0">
+              <div class="admire-card-top">
+                <span id="admire-card-category" class="admire-card-category">Your Faith</span>
+                <span class="admire-card-monogram" aria-hidden="true">R</span>
+              </div>
+
+              <div class="admire-card-center">
+                <h3 id="admire-card-title" class="admire-card-title"></h3>
+                <div class="admire-card-rule" aria-hidden="true"></div>
+                <p id="admire-card-detail" class="admire-card-detail"></p>
+              </div>
+
+              <p class="admire-swipe-cue" aria-hidden="true">Swipe card or tap Next &rarr;</p>
+            </article>
+          </div>
+
+          <!-- Deck Action Controls -->
+          <div class="admire-controls">
+            <button
+              type="button"
+              id="admire-prev-btn"
+              class="admire-icon-btn"
+              aria-label="Previous admiration card"
+            >
+              &#8592;
+            </button>
+
+            <button
+              type="button"
+              id="admire-fav-btn"
+              class="admire-fav-btn"
+              aria-pressed="false"
+            >
+              <span id="admire-fav-heart" class="admire-fav-heart" aria-hidden="true">&#9825;</span>
+              <span id="admire-fav-label">Save to Favorites</span>
+            </button>
+
+            <button
+              type="button"
+              id="admire-next-btn"
+              class="admire-next-btn"
+            >
+              <span>Next Card</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4C. INTERACTIVE "OPEN WHEN..." LETTERS SECTION (#letters)
          =================================================================== -->
     <section id="letters" class="content-section section-ivory" aria-labelledby="letters-heading">
       <div class="container">
         <div class="section-header reveal-on-scroll">
-          <p class="eyebrow">Chapter III &bull; Sealed For Your Heart</p>
+          <p class="eyebrow">Chapter IV &bull; Sealed For Your Heart</p>
           <h2 id="letters-heading" class="section-title">Letters Written For You</h2>
           <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
             <span class="divider-line"></span>
@@ -560,7 +729,7 @@
     </section>
 
     <!-- ===================================================================
-         4C. INTERACTIVE SCRIPTURE & PRAYER JAR (#blessings)
+         4D. INTERACTIVE SCRIPTURE & PRAYER JAR (#blessings)
          =================================================================== -->
     <section
       id="blessings"
@@ -569,7 +738,7 @@
     >
       <div class="container">
         <div class="section-header reveal-on-scroll">
-          <p class="eyebrow eyebrow-gold">Chapter IV &bull; Faith &amp; Benediction</p>
+          <p class="eyebrow eyebrow-gold">Chapter V &bull; Faith &amp; Benediction</p>
           <h2 id="blessings-heading" class="section-title">
             A Jar of Prayers &amp; Scripture
           </h2>
@@ -635,6 +804,144 @@
             </button>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4E. GOLD FOIL SCRATCH-TO-REVEAL PROMISE CARD (#keepsake-scratch)
+         =================================================================== -->
+    <section
+      id="keepsake-scratch"
+      class="content-section section-light scratch-section"
+      aria-labelledby="scratch-heading"
+    >
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">Chapter VI &bull; Sealed In Gold Foil</p>
+          <h2 id="scratch-heading" class="section-title">A Keepsake Promise</h2>
+          <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Gently rub across the shimmering champagne-gold foil with your finger or cursor to
+            uncover a personal promise kept inside.
+          </p>
+        </div>
+
+        <div class="scratch-card-outer reveal-on-scroll">
+          <div id="scratch-card-shell" class="scratch-card-shell">
+            <!-- Revealed Promise Layer Beneath Gold Foil -->
+            <div id="scratch-underlay" class="scratch-underlay">
+              <span class="scratch-crest" aria-hidden="true">&#10022;</span>
+              <p id="scratch-eyebrow" class="scratch-eyebrow"></p>
+              <h3 id="scratch-title" class="scratch-title"></h3>
+              <p id="scratch-promise" class="scratch-promise"></p>
+              <p id="scratch-signature" class="scratch-signature"></p>
+            </div>
+
+            <!-- Interactive HTML5 Gold Foil Canvas Overlay -->
+            <canvas
+              id="scratch-canvas"
+              class="scratch-canvas"
+              aria-label="Champagne gold foil scratch surface — rub to reveal promise"
+            ></canvas>
+          </div>
+
+          <div class="scratch-footer-bar">
+            <p id="scratch-progress-label" class="scratch-progress-label" aria-live="polite">
+              Scratch ~45% of the gold foil to unveil
+            </p>
+            <button type="button" id="scratch-action-btn" class="scratch-action-btn">
+              Reveal Instantly
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4F. "LEAVE A NOTE FOR SILAS" QUICK-REPLY CARD (#reply-card)
+         =================================================================== -->
+    <section
+      id="reply-card"
+      class="content-section section-ivory reply-section"
+      aria-labelledby="reply-heading"
+    >
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="eyebrow">Chapter VII &bull; Across The Miles</p>
+          <h2 id="reply-heading" class="section-title">A Space For Your Heart</h2>
+          <div class="gold-divider section-divider reveal-on-scroll" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-star">&#10022;</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-subtitle">
+            After unboxing your gift, tap how you&rsquo;re feeling or leave a quick note to send
+            straight back across the miles.
+          </p>
+        </div>
+
+        <div class="reply-card-box reveal-on-scroll">
+          <p class="reply-field-label">How are you feeling right now?</p>
+          <div
+            id="reply-mood-group"
+            class="reply-mood-group"
+            role="group"
+            aria-label="Select mood tags"
+          >
+            <button type="button" class="mood-pill" data-mood="Smiling big" aria-pressed="false">
+              Smiling big
+            </button>
+            <button
+              type="button"
+              class="mood-pill"
+              data-mood="Touched &amp; grateful"
+              aria-pressed="false"
+            >
+              Touched &amp; grateful
+            </button>
+            <button
+              type="button"
+              class="mood-pill"
+              data-mood="Feeling blessed"
+              aria-pressed="false"
+            >
+              Feeling blessed
+            </button>
+            <button
+              type="button"
+              class="mood-pill"
+              data-mood="Can't wait to talk"
+              aria-pressed="false"
+            >
+              Can&rsquo;t wait to talk
+            </button>
+          </div>
+
+          <label for="reply-textarea" class="reply-field-label">Your note for Silas</label>
+          <textarea
+            id="reply-textarea"
+            class="reply-textarea"
+            rows="4"
+            maxlength="1200"
+            placeholder="Write your first reaction or whatever is on your heart right now, Rylee..."
+          ></textarea>
+
+          <div class="reply-actions">
+            <button type="button" id="reply-whatsapp-btn" class="reply-btn-primary">
+              <span aria-hidden="true">&#10022;</span>
+              <span>Send My Note via WhatsApp</span>
+            </button>
+            <button type="button" id="reply-copy-btn" class="reply-btn-secondary">
+              <span id="reply-copy-label">Copy Message</span>
+            </button>
+          </div>
+
+          <p id="reply-feedback" class="reply-feedback" aria-live="polite"></p>
+        </div>
       </div>
     </section>
   </main>

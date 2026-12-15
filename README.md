@@ -28,8 +28,11 @@ Drop or replace media files directly inside the `assets/` folders using these ex
 No HTML edits are needed to personalize text:
 
 - **Photo & Video Titles / Captions:** Edit `MEMORIES_DATA` in [`js/media-data.js`](js/media-data.js).
+- **"Things I Admire About You" Deck (10 Cards):** Edit `ADMIRE_CARDS` in [`js/letters-data.js`](js/letters-data.js).
 - **"Open When..." Letters (6 Envelopes):** Edit `OPEN_WHEN_LETTERS` in [`js/letters-data.js`](js/letters-data.js).
 - **Scripture & Prayer Jar (12 Blessings):** Edit `BLESSINGS_JAR` in [`js/letters-data.js`](js/letters-data.js).
+- **Gold Foil Scratch-Card Promise:** Edit `SCRATCH_PROMISE_DATA` in [`js/letters-data.js`](js/letters-data.js).
+- **Direct WhatsApp Quick-Reply Number:** Set `const SILAS_WHATSAPP_NUMBER = '254...';` (digits only, with country code) near the top of [`js/app.js`](js/app.js).
 
 ---
 

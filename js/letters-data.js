@@ -213,9 +213,104 @@ const BLESSINGS_JAR = [
   }
 ];
 
+/* ===========================================================================
+   PHASE 5A: "Things I Admire About You" Swipeable Card Stack (10 Cards)
+   =========================================================================== */
+const ADMIRE_CARDS = [
+  {
+    id: 1,
+    category: 'Your Faith',
+    title: 'That Unmistakable Jesus Glow',
+    detail:
+      'Your love for God is not performative—it lives in the way you worship, the way you trust Him in quiet moments, and the genuine light people feel simply being around you.'
+  },
+  {
+    id: 2,
+    category: 'Your Voice',
+    title: 'A Song That Carries Heaven',
+    detail:
+      'When you sing from the depths of your heart, there is raw honesty and devotion in every note—a gift placed inside you for a purpose far bigger than any stage.'
+  },
+  {
+    id: 3,
+    category: 'Your Warmth',
+    title: 'Kindness Without Pretense',
+    detail:
+      'You have a rare way of making people feel genuinely seen, welcomed, and cared for—never guarded or cold, always leading with warmth and sincerity.'
+  },
+  {
+    id: 4,
+    category: 'Your Smile',
+    title: 'Sunlight in Every Room',
+    detail:
+      'One genuine smile from you changes the atmosphere immediately. It carries a contagious joy that lingers long after the moment has passed.'
+  },
+  {
+    id: 5,
+    category: 'Your Resilience',
+    title: 'Quiet Grit & Steady Grace',
+    detail:
+      'You don’t quit when seasons ask hard things of you. You keep showing up, pressing forward, and holding onto faith with remarkable courage and poise.'
+  },
+  {
+    id: 6,
+    category: 'Your Authenticity',
+    title: 'Unapologetically Real',
+    detail:
+      'In a world full of filters and pretending, you remain refreshingly honest, grounded, and true to who God created you to be.'
+  },
+  {
+    id: 7,
+    category: 'Your Joy',
+    title: 'Wholehearted & Full of Life',
+    detail:
+      'Whether praising at full volume on a night drive or laughing out under open Montana skies, you embrace life with a spirit that feels wonderfully alive.'
+  },
+  {
+    id: 8,
+    category: 'Your Heart',
+    title: 'Gentle Patience & Compassion',
+    detail:
+      'The tenderness and patience you show toward the people you love reveals the true richness of your character—a heart anchored in grace.'
+  },
+  {
+    id: 9,
+    category: 'Your Ambition',
+    title: 'Courage to Pursue Calling',
+    detail:
+      'Watching you step into milestones, dream boldly about the music ahead, and build a meaningful life with purpose is genuinely inspiring.'
+  },
+  {
+    id: 10,
+    category: 'Simply You',
+    title: 'Irreplaceable in Every Way',
+    detail:
+      'Beyond any single quality, it is the whole of who you are, Rylee—deeply appreciated, sincerely admired, and cherished across every mile.'
+  }
+];
+
+/* ===========================================================================
+   PHASE 5B: Gold Foil Scratch-to-Reveal Keepsake Promise
+   Edit `eyebrow`, `title`, `promise`, or `signature` anytime.
+   =========================================================================== */
+const SCRATCH_PROMISE_DATA = {
+  eyebrow: 'A Boxing Day Promise • Kept in Gold',
+  title: 'Always in Your Corner, Across Every Mile',
+  promise:
+    'No matter what the seasons ahead hold or how many miles stretch between Eldoret and Montana, here is my steady promise to you: you will always have someone cheering for your dreams, thanking God for your light, and lifting your name in sincere prayer. You never walk unappreciated or unprayed for, Rylee.',
+  signature: '— Silas, from Kenya to Montana'
+};
+
 window.OPEN_WHEN_LETTERS = OPEN_WHEN_LETTERS;
 window.BLESSINGS_JAR = BLESSINGS_JAR;
+window.ADMIRE_CARDS = ADMIRE_CARDS;
+window.SCRATCH_PROMISE_DATA = SCRATCH_PROMISE_DATA;
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { OPEN_WHEN_LETTERS, BLESSINGS_JAR };
+  module.exports = {
+    OPEN_WHEN_LETTERS,
+    BLESSINGS_JAR,
+    ADMIRE_CARDS,
+    SCRATCH_PROMISE_DATA
+  };
 }
